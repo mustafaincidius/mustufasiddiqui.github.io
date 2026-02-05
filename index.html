@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustufa Siddiqui | Visual Designer & Video Editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-blue: #a3d9ff;
+            --pastel-green: #b5e8c3;
+            --pastel-pink: #f7c6d2;
+            --pastel-purple: #d9c6f7;
+            --pastel-yellow: #fdf6c3;
+            --dark-blue: #1a237e;
+            --text-color: #333333;
+            --light-bg: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--pastel-blue) 0%, var(--pastel-purple) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.8s ease;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--pastel-yellow);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:hover {
+            color: var(--pastel-yellow);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--pastel-yellow);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--pastel-green) 0%, var(--pastel-blue) 100%);
+            text-align: center;
+            color: var(--dark-blue);
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            animation: fadeIn 1s ease;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: slideUp 1s ease 0.3s both;
+        }
+        
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            animation: slideUp 1s ease 0.5s both;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease 0.7s both;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: slideUp 1s ease 0.9s both;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-blue);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--pastel-pink), var(--pastel-purple));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        /* About Section */
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .work-preference {
+            background: var(--pastel-yellow);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-category h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-list li i {
+            color: var(--pastel-purple);
+        }
+        
+        /* Portfolio Section */
+        .portfolio-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid var(--pastel-blue);
+            color: var(--dark-blue);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--pastel-blue);
+            color: white;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .portfolio-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .portfolio-item:nth-child(2) { animation-delay: 0.1s; }
+        .portfolio-item:nth-child(3) { animation-delay: 0.2s; }
+        .portfolio-item:nth-child(4) { animation-delay: 0.3s; }
+        .portfolio-item:nth-child(5) { animation-delay: 0.4s; }
+        .portfolio-item:nth-child(6) { animation-delay: 0.5s; }
+        .portfolio-item:nth-child(7) { animation-delay: 0.6s; }
+        .portfolio-item:nth-child(8) { animation-delay: 0.7s; }
+        .portfolio-item:nth-child(9) { animation-delay: 0.8s; }
+        .portfolio-item:nth-child(10) { animation-delay: 0.9s; }
+        .portfolio-item:nth-child(11) { animation-delay: 1s; }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .portfolio-info {
+            padding: 1.5rem;
+            background: white;
+        }
+        
+        .portfolio-info h3 {
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Fullscreen Button for Portfolio Items */
+        .fullscreen-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+            cursor: pointer;
+        }
+        
+        .portfolio-item:hover .fullscreen-btn {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .fullscreen-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.2);
+        }
+        
+        /* Fullscreen Modal */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .fullscreen-modal.active {
+            display: flex;
+        }
+        
+        .fullscreen-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: zoomIn 0.4s ease;
+        }
+        
+        .fullscreen-img, .fullscreen-video {
+            width: 100%;
+            height: auto;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .fullscreen-video {
+            width: auto;
+            max-width: 90vw;
+        }
+        
+        .close-fullscreen {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        
+        .close-fullscreen:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .fullscreen-title {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+        }
+        
+        /* Experience & Tools */
+        .experience-container, .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .experience-item, .tool-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .experience-item:hover, .tool-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-item {
+            text-align: center;
+        }
+        
+        .tool-icon {
+            font-size: 3rem;
+            color: var(--pastel-purple);
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--pastel-blue) 0%, var(--pastel-purple) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: white;
+            color: var(--pastel-purple);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Animations */
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(253, 246, 195, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(253, 246, 195, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(253, 246, 195, 0); }
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--pastel-purple);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                transition: left 0.5s ease;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav li {
+                margin: 1.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .fullscreen-content {
+                max-width: 95%;
+                max-height: 80%;
+            }
+            
+            .close-fullscreen {
+                top: -50px;
+                right: 10px;
+            }
+            
+            .fullscreen-title {
+                bottom: -60px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--pastel-green) 0%, var(--pastel-blue) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Fullscreen Modal -->
+    <div class="fullscreen-modal" id="fullscreen-modal">
+        <div class="fullscreen-content">
+            <img id="fullscreen-img" class="fullscreen-img" src="" alt="">
+            <video id="fullscreen-video" class="fullscreen-video" controls></video>
+            <div class="close-fullscreen" id="close-fullscreen">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="fullscreen-title" id="fullscreen-title"></div>
+        </div>
+    </div>
+    
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span>Mustufa Siddiqui</span>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Mustufa Siddiqui</h1>
+            <h2>Visual Designer & Video Editor</h2>
+            <p>A passionate visual designer and video editor specializing in online and remote work only. Experienced in creating high-impact graphics and engaging video edits using Adobe Photoshop and Adobe Premiere Pro After Effects Professional on PC.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Karachi, Pakistan</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0335-1271603</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Highly motivated, detail-oriented, and committed to delivering quality work to online clients worldwide. With a keen eye for design and a passion for visual storytelling, I create content that captures attention and communicates effectively.</p>
+                <p>As a 16-year-old school student in Karachi, Pakistan, I balance my education with my passion for design and video editing, continuously learning and improving my skills to deliver professional results.</p>
+                
+                <div class="work-preference">
+                    <h3><i class="fas fa-laptop-house"></i> Work Preference</h3>
+                    <p><strong>✅ Online / Remote work only</strong></p>
+                    <p><strong>❌ No on-site or physical work</strong></p>
+                </div>
+            </div>
+            
+            <div class="about-image">
+                <!-- Placeholder for profile image -->
+                <div style="background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-purple) 100%); height: 300px; border-radius: 20px; display: flex; justify-content: center; align-items: center;">
+                    <i class="fas fa-user" style="font-size: 8rem; color: white;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3><i class="fas fa-paint-brush"></i> Graphic Design</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check-circle"></i> Posters</li>
+                    <li><i class="fas fa-check-circle"></i> Thumbnails</li>
+                    <li><i class="fas fa-check-circle"></i> Social Media Content</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3><i class="fas fa-video"></i> Video Editing</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check-circle"></i> Reels & Shorts</li>
+                    <li><i class="fas fa-check-circle"></i> YouTube Videos</li>
+                    <li><i class="fas fa-check-circle"></i> Clean Cuts & Smooth Transitions</li>
+                    <li><i class="fas fa-check-circle"></i> Basic Color Grading</li>
+                    <li><i class="fas fa-check-circle"></i> Visual Storytelling</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3><i class="fas fa-tools"></i> Professional Skills</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check-circle"></i> Adobe Photoshop</li>
+                    <li><i class="fas fa-check-circle"></i> Adobe Premiere Pro</li>
+                    <li><i class="fas fa-check-circle"></i> Adobe After Effects</li>
+                    <li><i class="fas fa-check-circle"></i> Online Client Communication</li>
+                    <li><i class="fas fa-check-circle"></i> Time Management</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">My Portfolio</h2>
+        
+        <div class="portfolio-tabs">
+            <button class="tab-btn active" data-tab="images">Graphic Designs</button>
+            <button class="tab-btn" data-tab="videos"></button>
+        </div>
+        
+        <!-- Image Thumbnails -->
+        <div class="portfolio-content" id="images-tab">
+            <div class="portfolio-grid">
+                <!-- 11 image thumbnails -->
+                <div class="portfolio-item">
+                    <img src="IMG_5991.JPG" alt="Design 1" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="IMG_5991.JPG" data-title="Creative Design - Social media poster design">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Creative Design</h3>
+                        <p>Social media poster design</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="1aaffb49-aa87-4208-ac46-d56d5f8a64a6.jpg" alt="Design 2" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="1aaffb49-aa87-4208-ac46-d56d5f8a64a6.jpg" data-title="Brand Identity - Logo and branding concept">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Brand Identity</h3>
+                        <p>Logo and branding concept</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="0e27da18-eea0-4608-859c-7fc7517ec13c.jpg" alt="Design 3" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="0e27da18-eea0-4608-859c-7fc7517ec13c.jpg" data-title="Nike Poster - Illustration and digital painting">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Nike Poster!</h3>
+                        <p>Illustration and digital painting</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="5c35df6a-a51c-49f1-bdba-b3be744023b4.jpg" alt="Design 4" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="5c35df6a-a51c-49f1-bdba-b3be744023b4.jpg" data-title="Marketing Material - Promotional banner design">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Marketing Material</h3>
+                        <p>Promotional banner design</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="9e241d5f-d548-4863-afb6-d65b43d5b504.jpg" alt="Design 5" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="9e241d5f-d548-4863-afb6-d65b43d5b504.jpg" data-title="Iman Ghadzi - Editing Thumbnail">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Iman Ghadzi</h3>
+                        <p>Editing Thumbnail</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="14d48c23-aecd-43d5-988c-8607aeb5852a.jpg" alt="Design 6" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="14d48c23-aecd-43d5-988c-8607aeb5852a.jpg" data-title="Thumbnail Design - YouTube video thumbnail">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Thumbnail Design</h3>
+                        <p>YouTube video thumbnail</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="91bd56c4-7433-454c-8018-ddb247572ca6.jpg" alt="Design 7" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="91bd56c4-7433-454c-8018-ddb247572ca6.jpg" data-title="Iman Ghadzi - Promotional event design">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Iman Ghadzi</h3>
+                        <p>Promotional event design</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="472ce85e-d369-4f6e-93f4-868bb295f678.jpg" alt="Design 8" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="472ce85e-d369-4f6e-93f4-868bb295f678.jpg" data-title="Services - Creative text and layout">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Services!</h3>
+                        <p>Creative text and layout</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="48327cb1-ec3b-4c8c-993d-a4254186239b.jpg" alt="Design 9" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="48327cb1-ec3b-4c8c-993d-a4254186239b.jpg" data-title="My Collections - Vibrant color scheme design">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>My Collections</h3>
+                        <p>Vibrant color scheme design</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="c45f1faf-140e-4849-889d-031165dae7c3.jpg" alt="Design 10" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="c45f1faf-140e-4849-889d-031165dae7c3.jpg" data-title="Modern Layout - Contemporary design approach">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Modern Layout</h3>
+                        <p>Contemporary design approach</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="dfc58083-5f68-4f7e-9310-a7f80092afcd.jpg" alt="Design 11" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="dfc58083-5f68-4f7e-9310-a7f80092afcd.jpg" data-title="Minimalist Design - Clean and simple visual">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Minimalist Design</h3>
+                        <p>Clean and simple visual</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <img src="ef4374b0-0570-4bbe-ba2a-efad9bfac936.jpg" alt="Design 12" class="portfolio-img">
+                    <div class="fullscreen-btn" data-type="image" data-src="ef4374b0-0570-4bbe-ba2a-efad9bfac936.jpg" data-title="Saket Gokhale - Thumbnail">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Saket Gokhale</h3>
+                        <p>Thumbnail</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+    
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-container">
+            <div class="experience-item">
+                <h3><i class="fas fa-briefcase"></i> Freelance Visual Creator</h3>
+                <p><strong>Remote</strong></p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>Designed professional graphics for online platforms</li>
+                    <li>Edited videos with engaging pacing, transitions, and effects</li>
+                    <li>Completed all work remotely using a PC-based workflow</li>
+                    <li>Delivered content optimized for social media and digital use</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p><strong>School Student (16 Years Old)</strong></p>
+                <p><em>Karachi, Pakistan</em></p>
+                <p style="margin-top: 1rem;">Currently continuing secondary education while developing professional design and video editing skills through online learning and practical experience.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tools Section -->
+    <section id="tools">
+        <h2 class="section-title">Tools & Software</h2>
+        <div class="tools-container">
+            <div class="tool-item">
+                <div class="tool-icon">
+                    <i class="fab fa-adobe"></i>
+                </div>
+                <h3>Adobe Photoshop</h3>
+                <p>Professional image editing and graphic design</p>
+            </div>
+            
+            <div class="tool-item">
+                <div class="tool-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <h3>Adobe Premiere Pro</h3>
+                <p>Industry-standard video editing software</p>
+            </div>
+            
+            <div class="tool-item">
+                <div class="tool-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>Adobe After Effects</h3>
+                <p>Motion graphics and visual effects</p>
+            </div>
+            
+            <div class="tool-item">
+                <div class="tool-icon">
+                    <i class="fab fa-windows"></i>
+                </div>
+                <h3>Windows PC</h3>
+                <p>High-performance workstation for creative work</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.5rem; margin-bottom: 1rem;">Let's Work Together!</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">I'm available for online/remote projects worldwide. Let's create something amazing together!</p>
+            
+            <div class="contact-info" style="margin-top: 2rem;">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0335-1271603</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>contact@mustufa-design.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Karachi, Pakistan</span>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-behance"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-dribbble"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Mustufa Siddiqui. All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem;">Visual Designer & Video Editor | Online/Remote Only</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // DOM elements
+        const loading = document.getElementById('loading');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const portfolioContents = document.querySelectorAll('.portfolio-content');
+        const fullscreenModal = document.getElementById('fullscreen-modal');
+        const closeFullscreen = document.getElementById('close-fullscreen');
+        const fullscreenImg = document.getElementById('fullscreen-img');
+        const fullscreenVideo = document.getElementById('fullscreen-video');
+        const fullscreenTitle = document.getElementById('fullscreen-title');
+        
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loading.classList.add('hidden');
+            }, 1000);
+        });
+        
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Portfolio tabs
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and content
+                tabBtns.forEach(b => b.classList.remove('active'));
+                portfolioContents.forEach(content => content.style.display = 'none');
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabName = btn.getAttribute('data-tab');
+                document.getElementById(`${tabName}-tab`).style.display = 'block';
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                
+                // Scroll to section
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Fullscreen functionality
+        const fullscreenBtns = document.querySelectorAll('.fullscreen-btn');
+        
+        fullscreenBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent event bubbling
+                
+                const type = this.getAttribute('data-type');
+                const src = this.getAttribute('data-src');
+                const title = this.getAttribute('data-title');
+                
+                // Set title
+                fullscreenTitle.textContent = title;
+                
+                if (type === 'image') {
+                    // Show image, hide video
+                    fullscreenImg.style.display = 'block';
+                    fullscreenVideo.style.display = 'none';
+                    fullscreenImg.src = src;
+                } else if (type === 'video') {
+                    // Show video, hide image
+                    fullscreenImg.style.display = 'none';
+                    fullscreenVideo.style.display = 'block';
+                    
+                    // Set video source
+                    const source = fullscreenVideo.querySelector('source');
+                    source.src = src;
+                    
+                    // Load and play video
+                    fullscreenVideo.load();
+                    fullscreenVideo.play();
+                }
+                
+                // Show modal
+                fullscreenModal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            });
+        });
+        
+        // Close fullscreen modal
+        closeFullscreen.addEventListener('click', () => {
+            fullscreenModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+            
+            // Pause video when closing
+            fullscreenVideo.pause();
+        });
+        
+        // Close modal when clicking outside content
+        fullscreenModal.addEventListener('click', (e) => {
+            if (e.target === fullscreenModal) {
+                fullscreenModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                fullscreenVideo.pause();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && fullscreenModal.classList.contains('active')) {
+                fullscreenModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                fullscreenVideo.pause();
+            }
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Fix for video file names with spaces
+        document.addEventListener('DOMContentLoaded', () => {
+            // Fix video source for "Viral/trending Music reel.mov"
+            const viralVideo = document.querySelector('video[src="Viral-trending Music reel.mov"]');
+            if (viralVideo) {
+                const source = viralVideo.querySelector('source');
+                if (source && source.getAttribute('src') === 'Viral-trending Music reel.mov') {
+                    // Try alternative filename
+                    source.setAttribute('src', 'Viral-trending Music reel.mov'.replace(/ /g, '%20'));
+                }
+            }
+            
+            // Also fix fullscreen buttons for videos with spaces
+            document.querySelectorAll('.fullscreen-btn[data-src="Viral-trending Music reel.mov"]').forEach(btn => {
+                btn.setAttribute('data-src', 'Viral-trending Music reel.mov'.replace(/ /g, '%20'));
+            });
+        });
+    </script>
+</body>
+</html>
